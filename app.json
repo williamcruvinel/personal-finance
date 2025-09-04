@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "finance-app",
+    "name": "Personal Finance",
     "slug": "finance-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/finance.png",
     "scheme": "financeapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -13,10 +13,11 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/images/finance.png",
+        "backgroundColor": "#e5f5f5"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.anonymous.financeapp"
     },
     "web": {
       "bundler": "metro",
@@ -28,10 +29,35 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/finance.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#e5f5f5"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "node_modules/@expo-google-fonts/montserrat/400Regular/Montserrat_400Regular.ttf"
+          ],
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "NunitoSans",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/TASAExplorer.ttf",
+                    "weight": 400
+                  }
+                ]
+              }
+            ]
+          }, 
+          "ios": {
+            "fonts": ["./assets/fonts/NunitoSans.ttf"]
+          }
         }
       ]
     ],

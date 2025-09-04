@@ -1,29 +1,43 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
+import { TransectionsContextProvider } from '@/contexts/TransectionsContext';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+// import * as SplashScreem from 'expo-splash-screen'
+// import { useFonts } from 'expo-font';
+// import { useEffect } from 'react';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+// SplashScreem.preventAutoHideAsync()
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
+  // const [loaded, error] = useFonts({
+  //   "NunitoSans": require('@/assets/fonts/NunitoSans.ttf')
+  // })
+  
+  // useEffect(() => {
+  //   if(loaded || error) {
+  //     SplashScreem.hideAsync()
+  //   }
+  // }, [loaded, error])
+  
+  // if(!loaded && !error) return null
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <TransectionsContextProvider>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
+        {/* <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="transaction" options={{ headerTitle: 'Transações'}} />
+        <Stack.Screen name='profile/view' options={{headerTitle: 'Perfil'}}/>
+        <Stack.Screen name='profile/edit' options={{headerTitle: 'Editar Perfil'}}/> */}
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+      {/* <Text
+        style={{
+          textAlign: 'center',
+          padding: 2,
+          backgroundColor: '#2c5f30',
+          color: '#fff',
+        }}
+      >
+        by William Cruvinel
+      </Text> */}
+    </TransectionsContextProvider>
   );
 }
